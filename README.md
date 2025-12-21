@@ -1,20 +1,25 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Fire Safety Management System
 
-# Run and deploy your AI Studio app
+A comprehensive web and desktop application for managing fire safety equipment, conducting risk assessments, and using AI for safety predictions.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/drive/1s1M1AuL1tzn5umA-0qrIxK_Go_0FGOX_
+- **Dashboard:** Visual analytics of extinguisher status.
+- **Management:** CRUD operations for fire extinguishers with Excel import/export.
+- **Risk Assessment:** Tools based on NFPA, ISO, Gretener, and Dow standards.
+- **AI Predictions:** Smart estimation of required equipment using Gemini AI.
+- **Chat Assistant:** AI-powered chatbot for safety queries.
+- **Cross-Platform:** Runs as a Web App or Windows Desktop App (Electron).
 
-## Run Locally
+## Getting Started
 
-**Prerequisites:**  Node.js
+### Web Development
+1. Install dependencies: `npm install`
+2. Run development server: `npm run dev`
 
+### Desktop Build (Electron)
+1. Build the app: `npm run electron:build`
+2. The installer will be in the `release` folder.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## GitHub Sync Note
+This application uses `localStorage` for data persistence in the browser. Changes made in the UI are **local only**. To update the default data in the repository, edit `data.ts`.

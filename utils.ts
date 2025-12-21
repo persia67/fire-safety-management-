@@ -1,3 +1,4 @@
+
 export const toPersianNumbers = (str: string | number): string => {
   if (!str && str !== 0) return '';
   const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
@@ -5,7 +6,17 @@ export const toPersianNumbers = (str: string | number): string => {
   return str.toString().replace(/[0-9]/g, w => persianDigits[englishDigits.indexOf(w)]);
 };
 
-export const isValidPersianDate = (dateStr: string): boolean => /^\d{4}\/\d{1,2}\/\d{1,2}$/.test(dateStr);
+export const toEnglishNumbers = (str: string): string => {
+  if (!str) return '';
+  const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+  const englishDigits = '0123456789';
+  return str.replace(/[۰-۹]/g, w => englishDigits[persianDigits.indexOf(w)]);
+};
+
+export const isValidPersianDate = (dateStr: string): boolean => {
+  const normalized = toEnglishNumbers(dateStr);
+  return /^\d{4}\/\d{1,2}\/\d{1,2}$/.test(normalized);
+};
 
 export const getRechargeInterval = (type: string): number => {
   const intervals: Record<string, number> = { powder: 12, co2: 60, foam: 12, water: 12 };
@@ -19,18 +30,18 @@ export const getHydroTestInterval = (type: string): number => {
 
 export const calculateNextDate = (lastDate: string, months: number): string => {
   if (!lastDate) return '';
-  const parts = lastDate.split('/');
+  const parts = toEnglishNumbers(lastDate).split('/');
   if (parts.length !== 3) return '';
-  const year = parseInt(parts[0]);
-  const month = parseInt(parts[1]);
-  const day = parseInt(parts[2]);
-  let newYear = year;
-  let newMonth = month + months;
-  while (newMonth > 12) {
-    newMonth -= 12;
-    newYear += 1;
+  let year = parseInt(parts[0]);
+  let month = parseInt(parts[1]);
+  let day = parseInt(parts[2]);
+  
+  month += months;
+  while (month > 12) {
+    month -= 12;
+    year += 1;
   }
-  return newYear + '/' + String(newMonth).padStart(2, '0') + '/' + String(day).padStart(2, '0');
+  return year + '/' + String(month).padStart(2, '0') + '/' + String(day).padStart(2, '0');
 };
 
 export const getTypeLabel = (type: string): string => {

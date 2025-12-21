@@ -1,0 +1,32 @@
+
+appId: com.firesafety.manager
+productName: Fire Safety Manager
+copyright: Copyright © 2024 Fire Safety Co
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+win:
+  target: 
+    - target: nsis
+      arch:
+        - x64
+  icon: public/vite.svg
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  runAfterFinish: true
+  shortcutName: Fire Safety Manager
+  installerIcon: public/vite.svg
+  uninstallerIcon: public/vite.svg
+  artifactName: "${productName}-Setup-${version}.${ext}"
+publish:
+  provider: github
+  owner: firesafety-co
+  repo: fire-safety-manager
